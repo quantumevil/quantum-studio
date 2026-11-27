@@ -1,0 +1,64 @@
+.draggable-card__container {
+  perspective: 3000px;
+}
+
+.draggable-card {
+  position: relative;
+  min-height: 384px;
+  width: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #171717;
+  padding: 24px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  transform-style: preserve-3d;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.draggable-card:active {
+  cursor: grabbing;
+}
+
+.draggable-card__glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Treasure-pile image cards */
+.treasure-card {
+  min-height: 0;
+  width: 260px;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -22px rgba(0, 0, 0, 0.85);
+}
+
+.treasure-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.treasure-card__caption {
+  margin-top: 10px;
+  padding: 0 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: rgba(244, 244, 245, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,134 @@
+.tilted-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  perspective: 1200px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tilted-card__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 36px 80px -30px rgba(0, 0, 0, 0.85),
+    0 12px 30px -18px rgba(0, 0, 0, 0.6);
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+}
+
+.tilted-card__card:hover {
+  border-color: rgba(201, 169, 110, 0.42);
+}
+
+.tilted-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0b0f;
+}
+
+.tilted-card__image {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  max-width: 112%;
+  object-fit: cover;
+  transition: filter 0.4s ease;
+}
+
+.tilted-card__glare {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tilted-card__duration {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(8, 8, 11, 0.78);
+  color: #f4f4f5;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tilted-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding-left: 5px;
+  border-radius: 50%;
+  color: #131313;
+  background: rgba(242, 227, 192, 0.94);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+  opacity: 0.88;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background 0.3s ease;
+}
+
+.tilted-card__card:hover .tilted-card__play {
+  transform: translate(-50%, -50%) scale(1.08);
+  opacity: 1;
+  background: #f2e3c0;
+}
+
+.tilted-card__body {
+  padding: 18px 20px 20px;
+}
+
+.tilted-card__title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tilted-card__caption {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: rgba(244, 244, 245, 0.58);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tilted-card__meta {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(201, 169, 110, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+
+.tilted-card__mobile-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 244, 245, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilted-card__card {
+    transform: none !important;
+  }
+}
